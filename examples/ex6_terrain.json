@@ -1,0 +1,23 @@
+{
+  "name": "ex6_terrain",
+  "data_dir": "D:/地理信息系统实验/实验六_输出/成果/栅格",
+  "output_dir": "D:/地理信息系统实验/实验六_Generic_输出",
+  "steps": [
+    {
+      "id": "terrain",
+      "op": "slope_aspect",
+      "input": "dem.tif",
+      "output_slope": "slope.tif",
+      "output_aspect": "aspect.tif"
+    },
+    {
+      "id": "gentle",
+      "op": "raster_calc",
+      "input": "slope.tif",
+      "expression": "x <= 25",
+      "true_value": 1,
+      "false_value": 0,
+      "output": "slope_le25.tif"
+    }
+  ]
+}
