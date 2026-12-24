@@ -1,0 +1,54 @@
+{
+  "name": "ex4_spatial_analysis",
+  "data_dir": "D:/地理信息系统实验/ex4/datax",
+  "output_dir": "D:/地理信息系统实验/实验四_Generic_输出",
+  "steps": [
+    {
+      "id": "reclass",
+      "op": "reclassify",
+      "input": "slope1",
+      "breaks": [0, 8, 15, 25, 35, 90],
+      "output": "Reclass_slop2.tif"
+    },
+    {
+      "id": "le25",
+      "op": "raster_calc",
+      "input": "slope1",
+      "expression": "x <= 25",
+      "true_value": 1,
+      "false_value": 0,
+      "output": "Slope_le25.tif"
+    },
+    {
+      "id": "tabulate",
+      "op": "tabulate_area",
+      "zones": "landuse92",
+      "classes": "Reclass_slop2.tif",
+      "output": "面积制表.xlsx"
+    },
+    {
+      "id": "zonal",
+      "op": "zonal_stats",
+      "zones": "r5yield",
+      "value": "organic",
+      "stats": ["mean", "std", "min", "max"],
+      "output": "分区统计.xlsx"
+    },
+    {
+      "id": "buffer",
+      "op": "buffer",
+      "input": "AIOStreets.shp",
+      "filter": {"field": "STR_NAME", "value": "CYPRESS"},
+      "distance": 50,
+      "dissolve": true,
+      "output": "CYPRESS_50m_buffer.gpkg"
+    },
+    {
+      "id": "query",
+      "op": "spatial_query",
+      "input": "AIOZonecov.shp",
+      "intersect_with": "CYPRESS_50m_buffer.gpkg",
+      "output": "intersected_parcels.gpkg"
+    }
+  ]
+}
